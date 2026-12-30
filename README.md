@@ -2,7 +2,7 @@
 
 Pramana (प्रमाण, "means of proof") checks every payment an AI shopping agent tries to make against what the user asked for.
 
-Try it: https://pramana.vercel.app. Pick one of 128 test cases, change anything in it, and see which check stops the payment and why.
+Try it: https://intentgate.vercel.app. Pick one of 128 test cases, change anything in it, and see which check stops the payment and why.
 
 I built it for the Razorpay AI Buildathon in 2026 (track 01, AI growth and agentic commerce). It is a working prototype, not a Razorpay product.
 
