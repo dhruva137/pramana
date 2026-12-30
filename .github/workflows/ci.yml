@@ -26,3 +26,22 @@ jobs:
           RAZORPAY_KEY_SECRET: mock_secret
           DATABASE_URL: sqlite+aiosqlite:///./test.db
         run: pytest -q --tb=short
+
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: pip install -r requirements.txt
+      - name: Export the cases and golden records from the Python gate
+        run: python site/scripts/export_cases.py --cases site/src/data/cases.json --golden site/.golden.json --fuzz 3000
+      - name: The committed cases are up to date
+        run: git diff --exit-code site/src/data/cases.json
+      - name: Compare the TypeScript gate with Python, then build
+        working-directory: site
+        run: npm ci && npm test && npm run build
